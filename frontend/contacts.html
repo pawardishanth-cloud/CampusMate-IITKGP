@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IIT KGP CampusMate - Contacts Directory</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .directory-layout {
+      display: grid;
+      grid-template-columns: 1fr 3fr;
+      gap: 2rem;
+    }
+    @media (max-width: 992px) {
+      .directory-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    .category-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .category-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.85rem 1.25rem;
+      background: var(--card-glass);
+      border: 1px solid var(--border-glass);
+      border-radius: 10px;
+      color: var(--text-muted);
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .category-btn:hover, .category-btn.active {
+      color: #0d1321;
+      background: var(--kgp-gold);
+      border-color: var(--kgp-gold);
+      transform: translateX(4px);
+    }
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .contact-card {
+      background: var(--card-glass);
+      border: 1px solid var(--border-glass);
+      border-radius: 12px;
+      padding: 1.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    .contact-card:hover {
+      border-color: var(--kgp-accent);
+      box-shadow: 0 4px 20px rgba(0, 242, 254, 0.1);
+      transform: translateY(-2px);
+    }
+    .contact-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-white);
+      margin-bottom: 0.25rem;
+    }
+    .contact-designation {
+      font-size: 0.85rem;
+      color: var(--kgp-gold);
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      letter-spacing: 0.05em;
+    }
+    .contact-info-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+    .contact-info-row:last-child {
+      margin-bottom: 0;
+    }
+    .contact-info-row a {
+      color: var(--kgp-accent);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    .contact-info-row a:hover {
+      text-decoration: underline;
+    }
+    .badge-category {
+      display: inline-block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-glass);
+      padding: 0.25rem 0.5rem;
+      border-radius: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="animated-bg">
+    <div class="wave wave-1"></div>
+    <div class="wave wave-2"></div>
+    <div class="wave wave-3"></div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar-custom">
+    <a href="dashboard.html" class="nav-logo">
+      <span style="color: var(--kgp-gold);">IIT KGP</span> CampusMate
+    </a>
+    <ul class="nav-links">
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="timetable.html">Timetable</a></li>
+      <li><a href="mess.html">Mess Menu</a></li>
+      <li><a href="tasks.html">Tasks</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="complaints.html">Complaints</a></li>
+      <li class="nav-dropdown">
+        <a href="#" class="dropdown-trigger" style="color: var(--kgp-gold); font-weight: 600;">More ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="permissions.html">Permissions</a></li>
+          <li><a href="cgpa.html">GPA Calc</a></li>
+          <li><a href="contacts.html" class="active">Contacts</a></li>
+          <li><a href="feedback.html">Feedback</a></li>
+        </ul>
+      </li>
+      <li>
+        <div class="user-badge">
+          <span id="nav-username">User</span>
+          <span class="role-badge" id="nav-role">Role</span>
+        </div>
+      </li>
+      <li><a href="#" id="logout-btn" style="color: #ff6b6b;">Logout</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    
+    <div style="margin-bottom: 2rem;">
+      <h1 class="kgp-title" style="font-size: 2.2rem; margin-bottom: 0.25rem;">IIT KGP Contacts Directory</h1>
+      <p style="color: var(--text-muted);">Quick access to medical emergency facilities, student gymkhana officials, hall authorities, and admin offices.</p>
+    </div>
+
+    <!-- Directory Search & Content -->
+    <div class="directory-layout">
+      <!-- Left Column: Categories and Search -->
+      <div>
+        <div class="glass-card" style="margin-bottom: 1.5rem;">
+          <h4 style="margin-bottom: 1rem; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.05em; color: var(--text-muted);">Search Directory</h4>
+          <input class="form-control" type="text" id="contact-search" placeholder="Type name, role, dept...">
+        </div>
+
+        <div class="glass-card">
+          <h4 style="margin-bottom: 1.25rem; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.05em; color: var(--text-muted);">Categories</h4>
+          <ul class="category-list">
+            <li><button class="category-btn active" data-category="All">All Contacts</button></li>
+            <li><button class="category-btn" data-category="Emergency">Emergency & Health</button></li>
+            <li><button class="category-btn" data-category="Gymkhana">Student Gymkhana (TSG)</button></li>
+            <li><button class="category-btn" data-category="Security">Security & Patrol</button></li>
+            <li><button class="category-btn" data-category="Admin">Administration</button></li>
+            <li><button class="category-btn" data-category="HMC">Hall Management (HMC)</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Right Column: Contacts Listing -->
+      <div>
+        <div id="contacts-display" class="contacts-grid">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script type="module" src="js/contacts.js"></script>
+</body>
+</html>

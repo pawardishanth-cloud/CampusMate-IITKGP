@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IIT KGP CampusMate - Permissions Desk</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .permission-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.25rem;
+      background: rgba(0, 0, 0, 0.15);
+      border: 1px solid var(--border-glass);
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      transition: var(--transition);
+    }
+    .permission-item:hover {
+      background: rgba(255, 255, 255, 0.02);
+      border-color: rgba(46, 204, 113, 0.3);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="animated-bg">
+    <div class="wave wave-1"></div>
+    <div class="wave wave-2"></div>
+    <div class="wave wave-3"></div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar-custom">
+    <a href="dashboard.html" class="nav-logo">
+      <span style="color: var(--kgp-gold);">IIT KGP</span> CampusMate
+    </a>
+    <ul class="nav-links">
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="timetable.html">Timetable</a></li>
+      <li><a href="mess.html">Mess Menu</a></li>
+      <li><a href="tasks.html">Tasks</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="complaints.html">Complaints</a></li>
+      <li class="nav-dropdown">
+        <a href="#" class="dropdown-trigger" style="color: var(--kgp-gold); font-weight: 600;">More ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="permissions.html" class="active">Permissions</a></li>
+          <li><a href="cgpa.html">GPA Calc</a></li>
+          <li><a href="contacts.html">Contacts</a></li>
+          <li><a href="feedback.html">Feedback</a></li>
+        </ul>
+      </li>
+      <li>
+        <div class="user-badge">
+          <span id="nav-username">User</span>
+          <span class="role-badge" id="nav-role">Role</span>
+        </div>
+      </li>
+      <li><a href="#" id="logout-btn" style="color: #ff6b6b;">Logout</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    
+    <div style="margin-bottom: 2rem;">
+      <h1 class="kgp-title" style="font-size: 2.2rem; margin-bottom: 0.25rem;">Permission Letters & Gate Passes</h1>
+      <p style="color: var(--text-muted);">View or download official gate passes, event letters, and seminar approvals.</p>
+    </div>
+
+    <div class="grid-tasks">
+      
+      <!-- Left Column: Upload Form (Visible only to Admin) -->
+      <div id="upload-panel" style="display: none;">
+        <div class="glass-card">
+          <h3 style="margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-glass); padding-bottom: 0.5rem;">Post Document</h3>
+          
+          <div id="alert-container"></div>
+
+          <form id="permission-form">
+            <div class="form-group">
+              <label class="form-label" for="doc-title">Document Title</label>
+              <input class="form-control" type="text" id="doc-title" placeholder="e.g. Spring Fest Gate Pass 2026" required>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label" for="doc-name">File Name</label>
+              <input class="form-control" type="text" id="doc-name" placeholder="e.g. spring_fest_pass.pdf" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="doc-url">Document URL / Reference Link</label>
+              <input class="form-control" type="text" id="doc-url" placeholder="e.g. https://iitkgp.ac.in/passes/spring_fest_pass.pdf" required>
+              <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem;">Enter the document link or reference URL.</p>
+            </div>
+
+            <button class="btn-custom btn-gold-kgp" type="submit" style="width: 100%;">Upload Document</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Right Column: Documents List -->
+      <div style="grid-column: span 2;" id="docs-grid-span">
+        <div class="glass-card">
+          <div style="margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+            <h3>Official Documents</h3>
+            <span class="badge-status status-completed" style="background: rgba(46, 204, 113, 0.15); color: #2ecc71;" id="docs-count">0 Documents</span>
+          </div>
+
+          <div id="permissions-list-container">
+            <p style="text-align: center; color: var(--text-muted); padding: 2rem 0;">Loading documents...</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <script type="module" src="js/permissions.js"></script>
+</body>
+</html>

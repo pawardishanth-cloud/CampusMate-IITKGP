@@ -1,0 +1,12 @@
+# Dependency directories
+node_modules/
+backend/node_modules/
+
+# Local databases & logs
+backend/db.json
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IIT KGP CampusMate - Timetable</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .day-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+    }
+    .day-tab {
+      background: var(--card-glass);
+      border: 1px solid var(--border-glass);
+      color: var(--text-muted);
+      padding: 0.75rem 1.5rem;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+    .day-tab:hover, .day-tab.active {
+      color: #0d1321;
+      background: var(--kgp-gold);
+      border-color: var(--kgp-gold);
+    }
+    .timetable-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .slot-card {
+      position: relative;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-glass);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: var(--transition);
+    }
+    .slot-card:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--kgp-accent);
+      transform: translateY(-2px);
+    }
+    .slot-time {
+      color: var(--kgp-accent);
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+    .slot-subject {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+    .slot-classroom {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .delete-slot-btn {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: transparent;
+      border: none;
+      color: #ff6b6b;
+      cursor: pointer;
+      font-size: 1.2rem;
+      opacity: 0.7;
+      transition: var(--transition);
+    }
+    .delete-slot-btn:hover {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+    .timetable-split {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 2rem;
+    }
+    @media (max-width: 992px) {
+      .timetable-split {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="animated-bg">
+    <div class="wave wave-1"></div>
+    <div class="wave wave-2"></div>
+    <div class="wave wave-3"></div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar-custom">
+    <a href="dashboard.html" class="nav-logo">
+      <span style="color: var(--kgp-gold);">IIT KGP</span> CampusMate
+    </a>
+    <ul class="nav-links">
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="timetable.html" class="active">Timetable</a></li>
+      <li><a href="mess.html">Mess Menu</a></li>
+      <li><a href="tasks.html">Tasks</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="complaints.html">Complaints</a></li>
+      <li class="nav-dropdown">
+        <a href="#" class="dropdown-trigger">More ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="permissions.html">Permissions</a></li>
+          <li><a href="cgpa.html">GPA Calc</a></li>
+          <li><a href="contacts.html">Contacts</a></li>
+          <li><a href="feedback.html">Feedback</a></li>
+        </ul>
+      </li>
+      <li>
+        <div class="user-badge">
+          <span id="nav-username">User</span>
+          <span class="role-badge" id="nav-role">Role</span>
+        </div>
+      </li>
+      <li><a href="#" id="logout-btn" style="color: #ff6b6b;">Logout</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    
+    <div style="margin-bottom: 2rem;">
+      <h1 class="kgp-title" style="font-size: 2.2rem; margin-bottom: 0.25rem;">Academic Timetable</h1>
+      <p style="color: var(--text-muted);">Organize your weekly class schedule, subject slots, and venue locations.</p>
+    </div>
+
+    <div class="timetable-split">
+      <!-- Left Column: Add Class Slot -->
+      <div>
+        <div class="glass-card">
+          <h3 style="margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-glass); padding-bottom: 0.5rem;">Add Class Slot</h3>
+          <div id="alert-container"></div>
+          
+          <form id="slot-form">
+            <div class="form-group">
+              <label class="form-label" for="slot-day">Day of Week</label>
+              <select class="form-control" id="slot-day" required>
+                <option value="Monday">Monday</option>
+                <option value="Tuesday">Tuesday</option>
+                <option value="Wednesday">Wednesday</option>
+                <option value="Thursday">Thursday</option>
+                <option value="Friday">Friday</option>
+                <option value="Saturday">Saturday</option>
+                <option value="Sunday">Sunday</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="slot-subject">Subject / Course Name</label>
+              <input class="form-control" type="text" id="slot-subject" placeholder="e.g. Microelectronics (EC31002)" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="slot-time">Time Slot</label>
+              <input class="form-control" type="text" id="slot-time" placeholder="e.g. 08:00 AM - 09:55 AM" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="slot-classroom">Classroom / Venue</label>
+              <input class="form-control" type="text" id="slot-classroom" placeholder="e.g. NC142 or Vikramshila V1">
+            </div>
+            <button class="btn-custom btn-gold-kgp" type="submit" style="width: 100%;">Add to Timetable</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Right Column: Schedule Display -->
+      <div>
+        <!-- Day Navigation Tabs -->
+        <div class="day-tabs">
+          <div class="day-tab active" data-day="All">All Days</div>
+          <div class="day-tab" data-day="Monday">Monday</div>
+          <div class="day-tab" data-day="Tuesday">Tuesday</div>
+          <div class="day-tab" data-day="Wednesday">Wednesday</div>
+          <div class="day-tab" data-day="Thursday">Thursday</div>
+          <div class="day-tab" data-day="Friday">Friday</div>
+          <div class="day-tab" data-day="Saturday">Saturday</div>
+          <div class="day-tab" data-day="Sunday">Sunday</div>
+        </div>
+
+        <!-- Schedule List -->
+        <div id="timetable-display" class="timetable-grid">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script type="module" src="js/timetable.js"></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IIT KGP CampusMate - Tasks Desk</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="animated-bg">
+    <div class="wave wave-1"></div>
+    <div class="wave wave-2"></div>
+    <div class="wave wave-3"></div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar-custom">
+    <a href="dashboard.html" class="nav-logo">
+      <span style="color: var(--kgp-gold);">IIT KGP</span> CampusMate
+    </a>
+    <ul class="nav-links">
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="timetable.html">Timetable</a></li>
+      <li><a href="mess.html">Mess Menu</a></li>
+      <li><a href="tasks.html" class="active">Tasks</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="complaints.html">Complaints</a></li>
+      <li class="nav-dropdown">
+        <a href="#" class="dropdown-trigger">More ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="permissions.html">Permissions</a></li>
+          <li><a href="cgpa.html">GPA Calc</a></li>
+          <li><a href="contacts.html">Contacts</a></li>
+          <li><a href="feedback.html">Feedback</a></li>
+        </ul>
+      </li>
+      <li>
+        <div class="user-badge">
+          <span id="nav-username">User</span>
+          <span class="role-badge" id="nav-role">Role</span>
+        </div>
+      </li>
+      <li><a href="#" id="logout-btn" style="color: #ff6b6b;">Logout</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    
+    <div style="margin-bottom: 2rem;">
+      <h1 class="kgp-title" style="font-size: 2.2rem; margin-bottom: 0.25rem;">Academic Tasks Board</h1>
+      <p style="color: var(--text-muted);">Manage personal workloads or share general academic updates with everyone.</p>
+    </div>
+
+    <div class="grid-tasks">
+      
+      <!-- Left Column: Add Task -->
+      <div>
+        <div class="glass-card">
+          <h3 style="margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-glass); padding-bottom: 0.5rem;">New Task</h3>
+          
+          <div id="alert-container"></div>
+
+          <form id="task-form">
+            <div class="form-group">
+              <label class="form-label" for="task-text">Task Description</label>
+              <textarea class="form-control" id="task-text" placeholder="e.g. Prepare presentation for Microelectronics seminar" rows="4" required></textarea>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label" for="task-visibility">Task Category / Visibility</label>
+              <select class="form-control" id="task-visibility" style="cursor: pointer;">
+                <option value="public" selected>Public (Broadcast to IIT KGP students)</option>
+                <option value="private">Private (Only visible to you)</option>
+              </select>
+              <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">
+                Public tasks are displayed to all users. Private tasks are strictly restricted to your account.
+              </p>
+            </div>
+
+            <button class="btn-custom btn-gold-kgp" type="submit" style="width: 100%;">Create Task</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Right Column: Filter & Task List -->
+      <div>
+        <div class="glass-card">
+          <div style="margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+            <h3>Active Tasks</h3>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;" id="filter-tabs">
+              <button class="btn-custom btn-outline-kgp btn-active" id="btn-filter-all" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;">All</button>
+              <button class="btn-custom btn-outline-kgp" id="btn-filter-my" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;">My Tasks</button>
+              <button class="btn-custom btn-outline-kgp" id="btn-filter-public" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;">Public</button>
+              <button class="btn-custom btn-outline-kgp" id="btn-filter-private" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;">Private</button>
+            </div>
+          </div>
+
+          <!-- Search Bar -->
+          <div class="form-group" style="margin-bottom: 1.5rem;">
+            <input class="form-control" type="text" id="task-search" placeholder="🔍 Search tasks by description...">
+          </div>
+
+          <!-- Tasks Target list -->
+          <div id="tasks-list-container">
+            <p style="text-align: center; color: var(--text-muted); padding: 2rem 0;">Loading tasks...</p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <script type="module" src="js/tasks.js"></script>
+</body>
+</html>

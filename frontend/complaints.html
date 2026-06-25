@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IIT KGP CampusMate - Complaints Desk</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .complaint-card {
+      margin-bottom: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="animated-bg">
+    <div class="wave wave-1"></div>
+    <div class="wave wave-2"></div>
+    <div class="wave wave-3"></div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar-custom">
+    <a href="dashboard.html" class="nav-logo">
+      <span style="color: var(--kgp-gold);">IIT KGP</span> CampusMate
+    </a>
+    <ul class="nav-links">
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="timetable.html">Timetable</a></li>
+      <li><a href="mess.html">Mess Menu</a></li>
+      <li><a href="tasks.html">Tasks</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="complaints.html" class="active">Complaints</a></li>
+      <li class="nav-dropdown">
+        <a href="#" class="dropdown-trigger">More ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="permissions.html">Permissions</a></li>
+          <li><a href="cgpa.html">GPA Calc</a></li>
+          <li><a href="contacts.html">Contacts</a></li>
+          <li><a href="feedback.html">Feedback</a></li>
+        </ul>
+      </li>
+      <li>
+        <div class="user-badge">
+          <span id="nav-username">User</span>
+          <span class="role-badge" id="nav-role">Role</span>
+        </div>
+      </li>
+      <li><a href="#" id="logout-btn" style="color: #ff6b6b;">Logout</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    
+    <div style="margin-bottom: 2rem;">
+      <h1 class="kgp-title" style="font-size: 2.2rem; margin-bottom: 0.25rem;">Complaints & Grievances</h1>
+      <p style="color: var(--text-muted);">Raise grievances about facilities, academics, or campus resources. Upvote key issues.</p>
+    </div>
+
+    <div class="grid-tasks">
+      
+      <!-- Left Column: File a Complaint -->
+      <div>
+        <div class="glass-card">
+          <h3 style="margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-glass); padding-bottom: 0.5rem;">File Complaint</h3>
+          
+          <div id="alert-container"></div>
+
+          <form id="complaint-form">
+            <div class="form-group">
+              <label class="form-label" for="complaint-title">Complaint Brief / Title</label>
+              <input class="form-control" type="text" id="complaint-title" placeholder="e.g. WiFi outage in LBS Hall" required>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label" for="complaint-category">Category</label>
+              <select class="form-control" id="complaint-category" required style="cursor: pointer;">
+                <option value="Academic">Academic</option>
+                <option value="Infrastructure" selected>Infrastructure / Hostel</option>
+                <option value="Administrative">Administrative</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="complaint-description">Full Details / Description</label>
+              <textarea class="form-control" id="complaint-description" placeholder="Specify issues, room numbers, block names, etc." rows="5" required></textarea>
+            </div>
+
+            <button class="btn-custom btn-gold-kgp" type="submit" style="width: 100%;">File Complaint</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Right Column: Complaints List -->
+      <div>
+        <div class="glass-card">
+          <div style="margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+            <h3>Active Grievances</h3>
+            <span class="badge-status status-completed" style="background: rgba(255, 255, 255, 0.05); color: var(--text-white);" id="total-complaints-count">0 Filed</span>
+          </div>
+
+          <div id="complaints-list-container">
+            <p style="text-align: center; color: var(--text-muted); padding: 2rem 0;">Loading grievances...</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <script type="module" src="js/complaints.js"></script>
+</body>
+</html>

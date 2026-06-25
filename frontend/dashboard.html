@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusMate IIT KGP - Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="animated-bg">
+    <div class="wave wave-1"></div>
+    <div class="wave wave-2"></div>
+    <div class="wave wave-3"></div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar-custom">
+    <a href="dashboard.html" class="nav-logo">
+      <span style="color: var(--kgp-gold);">IIT KGP</span> CampusMate
+    </a>
+    <ul class="nav-links">
+      <li><a href="dashboard.html" class="active">Dashboard</a></li>
+      <li><a href="timetable.html">Timetable</a></li>
+      <li><a href="mess.html">Mess Menu</a></li>
+      <li><a href="tasks.html">Tasks</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="complaints.html">Complaints</a></li>
+      <li class="nav-dropdown">
+        <a href="#" class="dropdown-trigger">More ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="permissions.html">Permissions</a></li>
+          <li><a href="cgpa.html">GPA Calc</a></li>
+          <li><a href="contacts.html">Contacts</a></li>
+          <li><a href="feedback.html">Feedback</a></li>
+        </ul>
+      </li>
+      <li>
+        <div class="user-badge">
+          <span id="nav-username">User</span>
+          <span class="role-badge" id="nav-role">Role</span>
+        </div>
+      </li>
+      <li><a href="#" id="logout-btn" style="color: #ff6b6b;">Logout</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    
+    <!-- Welcome Header -->
+    <div class="glass-card" style="margin-bottom: 2rem; border-left: 5px solid var(--kgp-gold);">
+      <h1 class="kgp-title" style="font-size: 2.5rem; margin-bottom: 0.5rem;" id="welcome-title">Welcome back, IITian!</h1>
+      <p style="color: var(--text-muted); font-size: 1.1rem;">Manage your tasks, events, and campus life utilities efficiently in one place.</p>
+    </div>
+
+    <!-- Quick Stats Grid -->
+    <div class="grid-3" style="margin-bottom: 2.5rem;">
+      <div class="glass-card" style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
+        <span style="font-size: 3rem; margin-bottom: 0.5rem;">📋</span>
+        <h4 style="color: var(--text-muted); font-weight: 500;">Tasks Status</h4>
+        <p style="font-size: 1.8rem; font-weight: 700; color: var(--kgp-accent); margin-top: 0.25rem;" id="stat-tasks">0 Active</p>
+      </div>
+      <div class="glass-card" style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
+        <span style="font-size: 3rem; margin-bottom: 0.5rem;">📅</span>
+        <h4 style="color: var(--text-muted); font-weight: 500;">Upcoming Events</h4>
+        <p style="font-size: 1.8rem; font-weight: 700; color: var(--kgp-gold); margin-top: 0.25rem;" id="stat-events">0 Events</p>
+      </div>
+      <div class="glass-card" style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
+        <span style="font-size: 3rem; margin-bottom: 0.5rem;">📢</span>
+        <h4 style="color: var(--text-muted); font-weight: 500;">Community Complaints</h4>
+        <p style="font-size: 1.8rem; font-weight: 700; color: #ff6b6b; margin-top: 0.25rem;" id="stat-complaints">0 Active</p>
+      </div>
+    </div>
+
+    <!-- Module Hub Cards -->
+    <h2 style="margin-bottom: 1.5rem; border-bottom: 2px solid var(--border-glass); padding-bottom: 0.5rem;">Campus Utilities</h2>
+    
+    <div class="grid-3">
+      
+      <!-- Tasks Card -->
+      <div class="glass-card">
+        <h3 style="margin-bottom: 0.75rem; color: var(--kgp-accent);">📋 Task Manager</h3>
+        <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem;">Track personal duties privately or broadcast academic tasks to the IIT KGP community.</p>
+        <a href="tasks.html" class="btn-custom btn-primary-kgp" style="width: 100%;">Go to Tasks</a>
+      </div>
+
+      <!-- Events Card -->
+      <div class="glass-card">
+        <h3 style="margin-bottom: 0.75rem; color: var(--kgp-gold);">📅 Events Board</h3>
+        <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem;">Discover guest lectures, tech fests, hall events, and club activities happening across campus.</p>
+        <a href="events.html" class="btn-custom btn-gold-kgp" style="width: 100%;">Explore Events</a>
+      </div>
+
+      <!-- Complaints Card -->
+      <div class="glass-card">
+        <h3 style="margin-bottom: 0.75rem; color: #ff6b6b;">📢 Complaints Desk</h3>
+        <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem;">File requests for repairs or report academic issues. Upvote community concerns.</p>
+        <a href="complaints.html" class="btn-custom btn-outline-kgp" style="width: 100%;">File Complaint</a>
+      </div>
+
+      <!-- Permissions Card -->
+      <div class="glass-card">
+        <h3 style="margin-bottom: 0.75rem; color: #2ecc71;">📄 Permission Letters</h3>
+        <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem;">Download and view official letters, seminar approvals, and gate passes uploaded by admins.</p>
+        <a href="permissions.html" class="btn-custom btn-outline-kgp" style="width: 100%;">View Permissions</a>
+      </div>
+
+      <!-- Feedback Card -->
+      <div class="glass-card">
+        <h3 style="margin-bottom: 0.75rem; color: #e84393;">💬 System Feedback</h3>
+        <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem;">Share ratings and constructive reviews to improve the CampusMate system.</p>
+        <a href="feedback.html" class="btn-custom btn-outline-kgp" style="width: 100%;">Give Feedback</a>
+      </div>
+
+    </div>
+
+  </main>
+
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

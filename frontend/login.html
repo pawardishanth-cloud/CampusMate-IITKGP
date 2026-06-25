@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IIT KGP CampusMate - Access Portal</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="animated-bg">
+    <div class="wave wave-1"></div>
+    <div class="wave wave-2"></div>
+    <div class="wave wave-3"></div>
+  </div>
+
+  <div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem;">
+    <div class="glass-card" style="width: 100%; max-width: 480px;">
+      
+      <div style="text-align: center; margin-bottom: 2rem;">
+        <h2 class="kgp-title" style="font-size: 2.2rem; margin-bottom: 0.5rem;">IIT KGP</h2>
+        <h3 style="font-weight: 500; font-size: 1.3rem; color: var(--kgp-gold);">CampusMate Portal</h3>
+        <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 0.5rem;">Access your academic and campus dashboard</p>
+      </div>
+
+      <div id="alert-container"></div>
+
+      <!-- Login Form -->
+      <form id="login-form">
+        <div class="form-group">
+          <label class="form-label" for="login-username">Roll Number / Username</label>
+          <input class="form-control" type="text" id="login-username" placeholder="e.g. 24CS10001" required autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="login-password">Password</label>
+          <input class="form-control" type="password" id="login-password" required autocomplete="current-password">
+        </div>
+        <button class="btn-custom btn-gold-kgp" type="submit" style="width: 100%;">Sign In</button>
+        
+        <p style="text-align: center; margin-top: 1.5rem; color: var(--text-muted); font-size: 0.9rem;">
+          New user? <a href="#" id="toggle-register" style="color: var(--kgp-accent); text-decoration: none; font-weight: 600;">Create an account</a>
+        </p>
+      </form>
+
+      <!-- Register Form (Hidden by default) -->
+      <form id="register-form" style="display: none;">
+        <div class="form-group">
+          <label class="form-label" for="reg-name">Full Name</label>
+          <input class="form-control" type="text" id="reg-name" placeholder="e.g. Dishanth Pawar" required autocomplete="name">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-username">Roll Number / Username</label>
+          <input class="form-control" type="text" id="reg-username" placeholder="e.g. 24CS10001" required autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-email">IIT KGP Email</label>
+          <input class="form-control" type="email" id="reg-email" placeholder="example@kgpian.iitkgp.ac.in" required autocomplete="email">
+          <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem;">Must be an official @kgpian.iitkgp.ac.in address</p>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-password">Password</label>
+          <input class="form-control" type="password" id="reg-password" required autocomplete="new-password">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-role">Campus Role</label>
+          <select class="form-control" id="reg-role" required style="cursor: pointer;">
+            <option value="user" selected>Student</option>
+            <option value="coordinator">Club Coordinator</option>
+            <option value="admin">Administrator</option>
+          </select>
+        </div>
+        <button class="btn-custom btn-primary-kgp" type="submit" style="width: 100%;">Create Account</button>
+        
+        <p style="text-align: center; margin-top: 1.5rem; color: var(--text-muted); font-size: 0.9rem;">
+          Already have an account? <a href="#" id="toggle-login" style="color: var(--kgp-accent); text-decoration: none; font-weight: 600;">Sign in here</a>
+        </p>
+      </form>
+
+    </div>
+  </div>
+
+  <script type="module" src="js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IIT KGP CampusMate - GPA Calculator</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .calc-tabs {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--border-glass);
+      padding-bottom: 0.75rem;
+    }
+    .calc-tab {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      transition: var(--transition);
+    }
+    .calc-tab.active, .calc-tab:hover {
+      color: var(--kgp-gold);
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .calc-panel {
+      display: none;
+    }
+    .calc-panel.active {
+      display: block;
+    }
+    .gpa-card {
+      text-align: center;
+      padding: 2rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-glass);
+      border-radius: 16px;
+      margin-bottom: 2rem;
+    }
+    .gpa-value {
+      font-size: 4rem;
+      font-weight: 800;
+      color: var(--kgp-gold);
+      text-shadow: 0 0 15px rgba(255, 199, 44, 0.3);
+      margin: 1rem 0;
+    }
+    .gpa-status {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--kgp-accent);
+    }
+    .calc-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1.5rem;
+    }
+    .calc-table th, .calc-table td {
+      padding: 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-glass);
+    }
+    .calc-table th {
+      color: var(--kgp-accent);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+    }
+    .calc-table tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .remove-row-btn {
+      background: transparent;
+      border: none;
+      color: #ff6b6b;
+      font-weight: bold;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .remove-row-btn:hover {
+      transform: scale(1.2);
+    }
+    .calc-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.8fr;
+      gap: 2rem;
+    }
+    @media (max-width: 992px) {
+      .calc-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="animated-bg">
+    <div class="wave wave-1"></div>
+    <div class="wave wave-2"></div>
+    <div class="wave wave-3"></div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar-custom">
+    <a href="dashboard.html" class="nav-logo">
+      <span style="color: var(--kgp-gold);">IIT KGP</span> CampusMate
+    </a>
+    <ul class="nav-links">
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="timetable.html">Timetable</a></li>
+      <li><a href="mess.html">Mess Menu</a></li>
+      <li><a href="tasks.html">Tasks</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="complaints.html">Complaints</a></li>
+      <li class="nav-dropdown">
+        <a href="#" class="dropdown-trigger" style="color: var(--kgp-gold); font-weight: 600;">More ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="permissions.html">Permissions</a></li>
+          <li><a href="cgpa.html" class="active">GPA Calc</a></li>
+          <li><a href="contacts.html">Contacts</a></li>
+          <li><a href="feedback.html">Feedback</a></li>
+        </ul>
+      </li>
+      <li>
+        <div class="user-badge">
+          <span id="nav-username">User</span>
+          <span class="role-badge" id="nav-role">Role</span>
+        </div>
+      </li>
+      <li><a href="#" id="logout-btn" style="color: #ff6b6b;">Logout</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    
+    <div style="margin-bottom: 2rem;">
+      <h1 class="kgp-title" style="font-size: 2.2rem; margin-bottom: 0.25rem;">Grade Point Average Calculator</h1>
+      <p style="color: var(--text-muted);">Calculate your SGPA and CGPA metrics based on IIT Kharagpur's 10-point grade metrics.</p>
+    </div>
+
+    <!-- Toggle Tabs -->
+    <div class="calc-tabs">
+      <button class="calc-tab active" id="tab-sgpa" data-target="sgpa-panel">SGPA Calculator</button>
+      <button class="calc-tab" id="tab-cgpa" data-target="cgpa-panel">CGPA Calculator</button>
+    </div>
+
+    <!-- ==================== SGPA PANEL ==================== -->
+    <div class="calc-panel active" id="sgpa-panel">
+      <div class="calc-layout">
+        <!-- Result Box & Add Form -->
+        <div>
+          <div class="gpa-card">
+            <h3>Calculated SGPA</h3>
+            <div class="gpa-value" id="sgpa-result">0.00</div>
+            <div class="gpa-status" id="sgpa-status">Enter courses to calculate</div>
+            <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.5rem;" id="sgpa-credits-sum">Total Credits: 0</p>
+          </div>
+
+          <div class="glass-card">
+            <h4 style="margin-bottom: 1rem; border-bottom: 1px solid var(--border-glass); padding-bottom: 0.25rem;">Add Subject</h4>
+            <form id="sgpa-form">
+              <div class="form-group">
+                <label class="form-label" for="sgpa-subject">Course Name / Code</label>
+                <input class="form-control" type="text" id="sgpa-subject" placeholder="e.g. EC31002" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="sgpa-credits">Credits</label>
+                <input class="form-control" type="number" id="sgpa-credits" placeholder="e.g. 4" min="1" max="10" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="sgpa-grade">Obtained Grade</label>
+                <select class="form-control" id="sgpa-grade" required style="cursor: pointer;">
+                  <option value="10">EX (Excellent) - 10 GP</option>
+                  <option value="9">A (Very Good) - 9 GP</option>
+                  <option value="8">B (Good) - 8 GP</option>
+                  <option value="7">C (Fair) - 7 GP</option>
+                  <option value="6">D (Pass) - 6 GP</option>
+                  <option value="5">P (Marginal Pass) - 5 GP</option>
+                  <option value="0">F (Fail) - 0 GP</option>
+                </select>
+              </div>
+              <button type="submit" class="btn-custom btn-gold-kgp" style="width: 100%;">Add Course</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Courses List -->
+        <div class="glass-card">
+          <h3 style="margin-bottom: 1rem;">Current Semester Courses</h3>
+          <div style="overflow-x: auto;">
+            <table class="calc-table">
+              <thead>
+                <tr>
+                  <th>Course Code</th>
+                  <th>Credits</th>
+                  <th>Grade</th>
+                  <th>Grade Points</th>
+                  <th style="width: 50px;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="sgpa-table-body">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== CGPA PANEL ==================== -->
+    <div class="calc-panel" id="cgpa-panel">
+      <div class="calc-layout">
+        <!-- Result Box & Add Form -->
+        <div>
+          <div class="gpa-card">
+            <h3>Calculated CGPA</h3>
+            <div class="gpa-value" id="cgpa-result">0.00</div>
+            <div class="gpa-status" id="cgpa-status">Enter semesters to calculate</div>
+            <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.5rem;" id="cgpa-credits-sum">Total Credits: 0</p>
+          </div>
+
+          <div class="glass-card">
+            <h4 style="margin-bottom: 1rem; border-bottom: 1px solid var(--border-glass); padding-bottom: 0.25rem;">Add Semester Result</h4>
+            <form id="cgpa-form">
+              <div class="form-group">
+                <label class="form-label" for="cgpa-sem">Semester Name</label>
+                <input class="form-control" type="text" id="cgpa-sem" placeholder="e.g. Autumn Semester" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cgpa-sgpa">Semester SGPA</label>
+                <input class="form-control" type="number" step="0.01" min="0.00" max="10.00" id="cgpa-sgpa" placeholder="e.g. 8.45" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cgpa-credits">Total Credits in Semester</label>
+                <input class="form-control" type="number" id="cgpa-credits-input" placeholder="e.g. 24" min="1" max="50" required>
+              </div>
+              <button type="submit" class="btn-custom btn-gold-kgp" style="width: 100%;">Add Semester</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Semesters List -->
+        <div class="glass-card">
+          <h3 style="margin-bottom: 1rem;">Academic Semesters Summary</h3>
+          <div style="overflow-x: auto;">
+            <table class="calc-table">
+              <thead>
+                <tr>
+                  <th>Semester Name</th>
+                  <th>SGPA</th>
+                  <th>Semester Credits</th>
+                  <th>Weighted points</th>
+                  <th style="width: 50px;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="cgpa-table-body">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script type="module" src="js/cgpa.js"></script>
+</body>
+</html>
